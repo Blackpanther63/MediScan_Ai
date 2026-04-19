@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MediScan AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      padding: 20px;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+    .auth-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .auth-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .auth-subtitle {
+      color: #64748b;
+      font-size: 0.9375rem;
+    }
+    .auth-form-group {
+      margin-bottom: 20px;
+    }
+    .auth-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      transition: all 0.2s;
+    }
+    .auth-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .auth-btn:hover {
+      background: #1d4ed8;
+    }
+    .auth-switch {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+    .auth-switch a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .auth-switch a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+          </span>
+          <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+        </a>
+      </div>
+
+      <div id="loginSection">
+        <div class="auth-header">
+          <h1 class="auth-title">Sign In</h1>
+          <p class="auth-subtitle">Access your personal health reports</p>
+        </div>
+        <form onsubmit="handleAuthSubmit(event, 'login')">
+          <div class="auth-form-group">
+            <label class="auth-label">Email Address</label>
+            <input type="email" class="auth-input" id="loginEmail" placeholder="name@company.com" required />
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-label">Password</label>
+            <input type="password" class="auth-input" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="auth-btn">Sign In</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showSection('signup')">Create one</a></p>
+      </div>
+
+      <div id="signupSection" style="display:none;">
+        <div class="auth-header">
+          <h1 class="auth-title">Create an Account</h1>
+          <p class="auth-subtitle">Start tracking your health reports today</p>
+        </div>
+        <form onsubmit="handleAuthSubmit(event, 'signup')">
+          <div class="auth-form-group">
+            <label class="auth-label">Full Name</label>
+            <input type="text" class="auth-input" id="signupName" placeholder="John Doe" required />
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-label">Email Address</label>
+            <input type="email" class="auth-input" id="signupEmail" placeholder="name@company.com" required />
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-label">Password</label>
+            <input type="password" class="auth-input" id="signupPassword" placeholder="Min 6 characters" required />
+          </div>
+          <button type="submit" class="auth-btn">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showSection('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="alert"></div>
+
+  <script type="module">
+    import { handleLogin, handleSignUp } from './auth.js';
+    
+    window.showSection = (section) => {
+      document.getElementById('loginSection').style.display = section === 'login' ? 'block' : 'none';
+      document.getElementById('signupSection').style.display = section === 'signup' ? 'block' : 'none';
+    };
+
+    window.handleAuthSubmit = async (e, type) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.auth-btn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Processing...';
+      btn.disabled = true;
+
+      try {
+        if (type === 'login') {
+          const email = document.getElementById('loginEmail').value;
+          const pass = document.getElementById('loginPassword').value;
+          await handleLogin(email, pass);
+        } else {
+          const email = document.getElementById('signupEmail').value;
+          const pass = document.getElementById('signupPassword').value;
+          await handleSignUp(email, pass);
+        }
+        // Redirect on success - go to reports.html as they likely just clicked it
+        window.location.href = 'reports.html';
+      } catch (err) {
+        console.error(err);
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

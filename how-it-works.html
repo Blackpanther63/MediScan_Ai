@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — MediScan AI</title>
+  <link rel="stylesheet" href="styles.css?v=1.3" />
+  <link rel="stylesheet" href="info-pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+        </span>
+        <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="upload.html" class="nav-link">Upload</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="health-tips.html" class="nav-link">Health Tips</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="upload.html" class="btn btn-primary">Upload Report</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <header class="info-page-header hero-blue">
+    <div class="container">
+      <h1 class="info-title">How It Works</h1>
+      <p class="info-subtitle">A seamless bridge between complex clinical data and your personal health understanding.</p>
+    </div>
+  </header>
+
+  <main class="info-content">
+    <div class="container">
+      <div class="info-section">
+        <h2>1. Secure Upload & OCR</h2>
+        <p>Your journey begins with a secure upload. Whether you have a digital PDF from your provider or a physical print-out, our high-fidelity Optical Character Recognition (OCR) technology extracts every data point—from platelet counts to complex metabolic markers—with 99.9% accuracy.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Format Agnostic</h3>
+            <p>We support PDF, JPG, PNG, and DICOM summary files. Just drop and analyze.</p>
+          </div>
+          <div class="info-card">
+            <h3>Instant Digestion</h3>
+            <p>Data is parsed locally in-memory, ensuring your sensitive info never sits idle on a disk.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>2. Clinical Contextualization</h2>
+        <p>This is where the "AI" happens. MediScan AI matches your values against global clinical reference ranges (WHO, NIH, and CDC standards). It looks for correlations—for example, it knows that a low Iron count combined with high TIBC often points toward iron-deficiency anemia.</p>
+        <ul class="pricing-features">
+          <li><strong>Reference Matching:</strong> Automatic detection of age and gender-specific normal ranges.</li>
+          <li><strong>Marker Correlation:</strong> Identifies how different markers influence one another.</li>
+          <li><strong>Risk Profiling:</strong> Triage based on clinical urgency and historical trends.</li>
+        </ul>
+      </div>
+
+      <div class="info-section">
+        <h2>3. Simplified Insight Generation</h2>
+        <p>Finally, we distill the technical findings into a "Human Report." You get a high-level summary, a detailed list of findings, and a "Risk Gauge" that helps you visualize your current health standing.</p>
+        <div class="info-card">
+          <h3>Your "Doctor-Ready" Summary</h3>
+          <p>We generate a summary that you can actually bring to your next appointment. It highlights the exact anomalies your physician should focus on, saving time and improving your care quality.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px;">
+        <a href="upload.html" class="btn btn-primary btn-lg">Ready to try it? Upload now.</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+          </span>
+          <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+        </a>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="results-preview.html">Results Preview</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="hipaa.html">HIPAA Compliance</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2025 MediScan AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1.3"></script>
+</body>
+</html>

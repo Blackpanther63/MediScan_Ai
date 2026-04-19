@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Plans — MediScan AI</title>
+  <link rel="stylesheet" href="styles.css?v=1.3" />
+  <link rel="stylesheet" href="info-pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+        </span>
+        <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="upload.html" class="nav-link">Upload</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="health-tips.html" class="nav-link">Health Tips</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="upload.html" class="btn btn-primary">Upload Report</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== INFO HEADER ===================== -->
+  <header class="info-page-header hero-blue">
+    <div class="container">
+      <h1 class="info-title">Simple, Transparent Pricing</h1>
+      <p class="info-subtitle">Choose the plan that fits your health journey. Start for free, upgrade when you need more depth.</p>
+    </div>
+  </header>
+
+  <!-- ===================== PRICING CONTENT ===================== -->
+  <main class="info-content">
+    <div class="container">
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <p>For individuals wanting quick clarity.</p>
+          <div class="price">$0<span>/forever</span></div>
+          <ul class="pricing-features">
+            <li>2 Reports per month</li>
+            <li>Basic AI Explanation</li>
+            <li>Standard Turnaround</li>
+            <li>Email Support</li>
+          </ul>
+          <a href="upload.html" class="btn btn-outline btn-full">Get Started</a>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">Most Popular</div>
+          <h3>Health Pro</h3>
+          <p>For proactive health management.</p>
+          <div class="price">$12<span>/month</span></div>
+          <ul class="pricing-features">
+            <li>Unlimited Reports</li>
+            <li>Advanced Insights & Trends</li>
+            <li>Priority AI Analysis</li>
+            <li>Symptom Correlation</li>
+            <li>PDF Exporting</li>
+          </ul>
+          <a href="upload.html" class="btn btn-primary btn-full">Start Free Trial</a>
+        </div>
+
+        <!-- Family Plan -->
+        <div class="pricing-card">
+          <h3>Family</h3>
+          <p>Total wellness for your loved ones.</p>
+          <div class="price">$29<span>/month</span></div>
+          <ul class="pricing-features">
+            <li>Up to 5 Family Members</li>
+            <li>Shared Dashboard Views</li>
+            <li>Health History Tracking</li>
+            <li>Direct Doctor Export</li>
+            <li>Dedicated Support</li>
+          </ul>
+          <a href="upload.html" class="btn btn-outline btn-full">Join Now</a>
+        </div>
+      </div>
+
+      <div class="info-section" style="margin-top: 80px; text-align: center;">
+        <h2>Frequently Asked Questions</h2>
+        <div class="info-grid" style="text-align: left;">
+          <div class="info-card">
+            <h3>Is my data safe?</h3>
+            <p>Absolutely. We use bank-grade 256-bit encryption. Your reports are analyzed in real-time and are never stored permanently unless you explicitly save them to your secure dashboard.</p>
+          </div>
+          <div class="info-card">
+            <h3>Can I cancel anytime?</h3>
+            <p>Yes. There are no long-term contracts for Pro or Family plans. You can cancel with a single click from your account settings at any time without penalty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+          </span>
+          <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Making medical reports understandable for everyone, everywhere.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link">Twitter</a>
+          <a href="#" class="social-link">LinkedIn</a>
+          <a href="#" class="social-link">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="results-preview.html">Results Preview</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="hipaa.html">HIPAA Compliance</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2025 MediScan AI. All rights reserved.</p>
+        <p class="footer-disclaimer">MediScan AI is not medical advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1.3"></script>
+</body>
+</html>

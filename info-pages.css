@@ -1,0 +1,198 @@
+/* ============================================================
+   MediScan AI — Information & Legal Pages Styles
+   Standard layout for Features, Pricing, About, Legal, etc.
+   ============================================================ */
+
+.info-page-header {
+  padding: 120px 0 60px;
+  background-color: #EAF4FF; /* Solid healthcare sky-blue */
+  text-align: center;
+  border-bottom: 1px solid #E2E8F0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hero Themes — Solid Healthcare Variations */
+.hero-blue, .hero-green, .hero-gray, .hero-soft {
+  background-color: #EAF4FF; /* Enforce solid sky-blue across all */
+}
+
+/* Subtle background pattern */
+.info-page-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(#2563EB08 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.info-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.info-subtitle {
+  font-size: 1.2rem;
+  color: #64748B;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.info-content {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.info-section {
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.info-section:last-child {
+  margin-bottom: 0;
+}
+
+.info-section h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-section h2 svg {
+  color: #2563EB;
+}
+
+.info-section p {
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.info-section ul {
+  margin-bottom: 24px;
+}
+
+.info-section li {
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.info-section li::before {
+  content: "•";
+  color: #2563EB;
+  font-weight: bold;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  border-color: #BFDBFE;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+  transform: translateY(-4px);
+}
+
+.info-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 16px;
+}
+
+/* Pricing Specific */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pricing-card.popular {
+  border-color: #2563EB;
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.12);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2563EB;
+  color: #ffffff;
+  padding: 4px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.price {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 20px 0 10px;
+}
+
+.price span {
+  font-size: 1rem;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.pricing-features {
+  margin: 32px 0;
+  flex-grow: 1;
+}
+
+.pricing-features li {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .info-page-header { padding: 100px 0 40px; }
+  .info-section { padding: 0 20px; }
+}

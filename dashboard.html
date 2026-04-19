@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MediScan AI</title>
+  <link rel="stylesheet" href="styles.css?v=1.6" />
+  <link rel="stylesheet" href="dashboard.css?v=1.6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#2563EB"/>
+            <path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" onclick="closeSidebar()" aria-label="Close sidebar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-label">Main</p>
+      <a href="#" class="sidebar-link active" onclick="scrollToSection(event, 'top', this)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        Dashboard
+      </a>
+      <a href="reports.html" class="sidebar-link" id="reports-btn" onclick="handleReportsClick(event)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h6M6 9h4M6 12h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Reports <span class="lock-icon">🔒</span>
+      </a>
+
+      <p class="sidebar-nav-label" style="margin-top:16px;">Analytics</p>
+      <a href="#" class="sidebar-link" onclick="scrollToSection(event, 'charts-section', this)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14l4-5 3 3 4-6 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Health Trends
+      </a>
+      <a href="#" class="sidebar-link" onclick="scrollToSection(event, 'findings-section', this)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5h5l-4 3 1.5 5L9 12l-4.3 3 1.5-5-4-3h5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Key Findings
+      </a>
+      <a href="#" class="sidebar-link" onclick="scrollToSection(event, 'insights-section', this)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 6v3.5l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        AI Insights
+      </a>
+      <a href="health-tips.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M15 10c1.2-1.2 2.4-2.5 2.4-4.4A4.4 4.4 0 0 0 13 1.2c-1.4 0-2.4.4-3.6 1.6-1.2-1.2-2.2-1.6-3.6-1.6A4.4 4.4 0 0 0 1.4 5.6c0 1.9 1.2 3.2 2.4 4.4L10 16.4l5.6-6.4Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        Health Tips
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile auth-only" style="display:none; margin-bottom: 12px;">
+        <span class="user-email-display"></span>
+        <button class="btn btn-ghost" onclick="handleLogout()" style="padding: 4px; min-width: auto; height: auto;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3l3 3-3 3M13 6H5M2 2v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-primary guest-only btn-full" onclick="window.location.href='signin.html'" style="margin-bottom: 12px;">Sign In</button>
+      
+      <a href="index.html" class="sidebar-back-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ===================== MAIN WRAPPER ===================== -->
+  <div class="dashboard-main" id="dashboardMain">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-menu-btn" id="menuBtn" onclick="openSidebar()" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-breadcrumb">
+          <span class="breadcrumb-home">MediScan AI</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="breadcrumb-current">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="2.5" width="12" height="11" rx="2" stroke="#94A3B8" stroke-width="1.3"/><path d="M5 1v3M10 1v3M1.5 6h12" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span id="currentDate"></span>
+        </div>
+        <button class="btn btn-primary topbar-upload-btn" onclick="showUploadToast()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 5l3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 11h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Upload
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== PAGE CONTENT ===================== -->
+    <main class="dashboard-content fade-in-up">
+
+      <!-- Page Title -->
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Health Dashboard</h1>
+          <p class="page-subtitle" id="pageSubtitle">Upload a report to see your health overview.</p>
+        </div>
+        <div class="page-title-actions">
+          <button class="btn-ghost" onclick="showToast('Report exported as PDF')">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 11v2h9v-2M7.5 2v8M5 7l2.5 3 2.5-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export
+          </button>
+          <button class="btn-ghost" onclick="showToast('Report shared via link')">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="11.5" cy="3.5" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="3.5" cy="7.5" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="11.5" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 8.5l4.2 2M9.6 4.4L5.4 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ SUMMARY CARDS ============ -->
+      <div class="summary-cards" id="summary-section">
+        <div class="summary-card">
+          <div class="summary-card-left">
+            <p class="summary-label">Total Reports</p>
+            <p class="summary-value" id="stat-total-reports">--</p>
+            <p class="summary-meta">
+              <span id="stat-total-meta"></span>
+            </p>
+          </div>
+          <div class="summary-icon-wrap icon-blue-bg">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="4" y="2" width="14" height="18" rx="3" stroke="#2563EB" stroke-width="1.8"/><path d="M7 8h8M7 11.5h5M7 15h6" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-card-left">
+            <p class="summary-label">Latest Risk Level</p>
+            <p class="summary-value" id="stat-risk-level">--</p>
+            <p class="summary-meta">
+              <span id="stat-risk-meta"></span>
+            </p>
+          </div>
+          <div class="summary-icon-wrap icon-green-bg">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L4 6.5v5.5C4 16.1 7.1 19 11 20.5 14.9 19 18 16.1 18 12V6.5L11 2z" stroke="#16A34A" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-card-left">
+            <p class="summary-label">Health Score</p>
+            <p class="summary-value" id="stat-health-score">--<span class="summary-value-unit">/100</span></p>
+            <p class="summary-meta">
+              <span id="stat-score-meta"></span>
+            </p>
+          </div>
+          <div class="summary-icon-wrap icon-purple-bg">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3C7.7 3 5 5.7 5 9c0 5 6 10 6 10s6-5 6-10c0-3.3-2.7-6-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" stroke="#7C3AED" stroke-width="1.7"/></svg>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-card-left">
+            <p class="summary-label">Abnormal Values</p>
+            <p class="summary-value" id="stat-abnormal">--</p>
+            <p class="summary-meta">
+              <span id="stat-abnormal-meta"></span>
+            </p>
+          </div>
+          <div class="summary-icon-wrap icon-orange-bg">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3l8.7 15H2.3L11 3z" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 10v3.5M11 15.5v.5" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ EMPTY STATE ============ -->
+      <div id="dashboardEmptyState" style="display:none; text-align:center; padding:48px 24px; background:#fff; border-radius:16px; border:1px solid #E2E8F0; margin-top:8px;">
+        <div style="width:64px;height:64px;background:#EFF6FF;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="3" stroke="#2563EB" stroke-width="2"/><path d="M11 12h10M11 17h7M11 22h8" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:700;color:#0F172A;margin:0 0 8px;">No reports yet</h3>
+        <p id="emptyStateMsg" style="font-size:0.9rem;color:#64748B;margin:0 0 24px;max-width:320px;margin-left:auto;margin-right:auto;"></p>
+        <button id="emptyStateCTA" class="btn btn-primary" style="min-width:160px;"></button>
+      </div>
+
+      <!-- ============ DETAILED DATA ANALYSIS ============ -->
+      <div id="dashboardDetailedArea" style="display:none;">
+      <div class="detailed-analysis-header" style="margin-top: 12px; margin-bottom: -12px; border-top: 1px solid #E2E8F0; padding-top: 24px;">
+        <h3 class="section-card-title">Detailed Analysis & Trends</h3>
+        <p class="section-card-sub">Technical breakdown of your medical markers over time</p>
+      </div>
+
+      <!-- AI Insights -->
+      <div class="section-card insights-card" id="insights-section">
+        <div class="section-card-header">
+          <div>
+            <h3 class="section-card-title">
+              <span class="ai-badge-inline">AI</span>
+              AI Findings & Recommendations
+            </h3>
+            <p class="section-card-sub">Automated analysis of your latest clinical data</p>
+          </div>
+        </div>
+        <div class="insights-list">
+          <div class="insight-item insight-warn">
+            <div class="insight-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l7.8 13.5H1.2L9 2z" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8v3M9 12.5v.5" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="insight-content">
+              <p class="insight-title">Elevated Blood Glucose Detected</p>
+              <p class="insight-text">Your fasting glucose of 142 mg/dL falls in the pre-diabetic range. A follow-up HbA1c test is recommended.</p>
+            </div>
+          </div>
+          <div class="insight-item insight-info">
+            <div class="insight-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#2563EB" stroke-width="1.5"/><path d="M9 8v4M9 6v.5" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="insight-content">
+              <p class="insight-title">LDL Cholesterol Borderline</p>
+              <p class="insight-text">Your LDL of 118 mg/dL is above the optimal level. Consider monitoring saturated fat intake.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section 1 -->
+      <div class="charts-row" id="charts-section">
+        <div class="chart-card chart-card-lg">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-title">Health Metrics Trend</h3>
+              <p class="chart-subtitle">Progression over last 6 reports</p>
+            </div>
+            <div class="chart-filters">
+              <button class="filter-btn active" onclick="setChartFilter(this, 'all')">All</button>
+              <button class="filter-btn" onclick="setChartFilter(this, '3m')">3M</button>
+              <button class="filter-btn" onclick="setChartFilter(this, '6m')">6M</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-title">Current vs Normal Range</h3>
+              <p class="chart-subtitle">Latest report normalization</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="rangeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section 2 -->
+      <div class="charts-row charts-row-alt">
+        <div class="chart-card chart-card-sm">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-title">Report Breakdown</h3>
+              <p class="chart-subtitle">Normal vs Abnormal markers</p>
+            </div>
+          </div>
+          <div class="doughnut-wrap">
+            <canvas id="doughnutChart"></canvas>
+            <div class="doughnut-center-label">
+              <span class="doughnut-pct">75%</span>
+              <span class="doughnut-lbl">Normal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card-sm">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-title">Health Score History</h3>
+              <p class="chart-subtitle">Score progression</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="scoreChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Findings Table -->
+      <div class="section-card" id="findings-section">
+        <div class="section-card-header">
+          <div>
+            <h3 class="section-card-title">Markers & Values Table</h3>
+            <p class="section-card-sub">All clinical markers from Apr 10, 2025</p>
+          </div>
+          <div class="findings-legend">
+            <span><span class="legend-dot dot-green"></span> Normal</span>
+            <span><span class="legend-dot dot-yellow"></span> Borderline</span>
+            <span><span class="legend-dot dot-red"></span> Abnormal</span>
+          </div>
+        </div>
+
+        <div class="findings-table-wrap">
+          <table class="findings-table">
+            <thead>
+              <tr>
+                <th>Marker</th>
+                <th>Value</th>
+                <th>Range</th>
+                <th>Status</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="finding-normal">
+                <td class="marker-name">Hemoglobin</td>
+                <td class="marker-val val-normal">14.2</td>
+                <td class="marker-ref">12.0 – 17.5</td>
+                <td><span class="status-pill pill-normal">Normal</span></td>
+                <td class="marker-note">Healthy range</td>
+              </tr>
+              <tr class="finding-abnormal">
+                <td class="marker-name">Fasting Glucose</td>
+                <td class="marker-val val-abnormal">142</td>
+                <td class="marker-ref">70 – 99</td>
+                <td><span class="status-pill pill-abnormal">Abnormal</span></td>
+                <td class="marker-note marker-note-alert">Consult doctor</td>
+              </tr>
+              <tr class="finding-warn">
+                <td class="marker-name">LDL Cholesterol</td>
+                <td class="marker-val val-warn">118</td>
+                <td class="marker-ref">&lt; 100</td>
+                <td><span class="status-pill pill-warn">Borderline</span></td>
+                <td class="marker-note marker-note-warn">Monitor diet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      </div><!-- /dashboardDetailedArea -->
+
+      <!-- History -->
+      <div class="section-card" id="reports-section">
+        <div class="section-card-header">
+          <h3 class="section-card-title">Report History</h3>
+          <p class="section-card-sub">Sign in to save and view report history</p>
+        </div>
+        <div class="report-list" id="report-history-list" style="display:none;">
+          <!-- Items will be injected here -->
+          <div class="report-item" style="justify-content: center; color: #94A3B8; padding: 32px;">
+            Loading your reports...
+          </div>
+        </div>
+
+        <!-- Logged Out State -->
+        <div id="login-to-save-msg" style="display: flex;">
+          <div class="summary-icon-wrap icon-blue-bg" style="width: 48px; height: 48px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="#2563EB" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="#2563EB" stroke-width="2"/></svg>
+          </div>
+          <p class="login-msg-title">Report History Locked</p>
+          <p class="login-msg-text">Login to securely save, track, and analyze your medical reports over time.</p>
+          <button class="btn btn-primary" onclick="window.location.href='signin.html'">Get Started Free</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===================== UPLOAD MODAL ===================== -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeUploadModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="10" fill="#EFF6FF"/><path d="M16 8v12M10 14l6-6 6 6" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24h20" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h2 id="modalTitle" class="modal-title">Upload a New Report</h2>
+        <p class="modal-sub">PDF, JPG, or PNG &mdash; analyzed privately, never stored.</p>
+      </div>
+      <label for="fileInput" class="upload-zone-label">
+        <div class="upload-zone upload-box" id="uploadZone">
+          <div class="upload-zone-content">
+            <div class="upload-cloud-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 32V16M16 24l8-8 8 8" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 36a8 8 0 0 1-2-15.7A12 12 0 0 1 36 22a6 6 0 0 1 2 11.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <p class="upload-primary-text">Drag &amp; drop your file here</p>
+            <p class="upload-secondary-text">or <span class="upload-browse">browse to upload</span></p>
+            <p class="upload-formats">PDF, JPG, PNG &mdash; Max 20MB</p>
+          </div>
+        </div>
+      </label>
+      <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" />
+      <div class="upload-selected" id="uploadSelected" style="display:none;">
+        <div class="selected-file">
+          <div class="selected-file-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="3" stroke="#2563EB" stroke-width="1.6"/><path d="M8 9h8M8 13h5" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="selected-file-info">
+            <span class="selected-file-name" id="selectedFileName">report.pdf</span>
+            <span class="selected-file-size" id="selectedFileSize">2.4 MB</span>
+          </div>
+          <button class="selected-file-remove" id="removeFileBtn" aria-label="Remove">&times;</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelUploadBtn">Cancel</button>
+        <button class="btn btn-primary" id="continueBtn" disabled>Analyze Report</button>
+      </div>
+      <p class="modal-privacy">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1L2 3v3.5A5 5 0 0 0 6 11a5 5 0 0 0 4-4.5V3L6 1z" stroke="#64748B" stroke-width="1.2"/></svg>
+        Encrypted in transit &mdash; never stored on our servers.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert"></div>
+
+
+  <script type="module" src="dashboard.js?v=1.7"></script>
+  <script type="module" src="auth.js"></script>
+  <script>
+    // Initialize Dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+    });
+  </script>
+</body>
+</html>

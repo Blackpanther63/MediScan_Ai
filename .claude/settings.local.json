@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import pytesseract; print\\(pytesseract.__file__\\)\")",
+      "Bash(pip install:*)"
+    ]
+  }
+}

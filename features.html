@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — MediScan AI</title>
+  <link rel="stylesheet" href="styles.css?v=1.3" />
+  <link rel="stylesheet" href="info-pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+        </span>
+        <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="upload.html" class="nav-link">Upload</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="health-tips.html" class="nav-link">Health Tips</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="upload.html" class="btn btn-primary">Upload Report</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== INFO HEADER ===================== -->
+  <header class="info-page-header hero-green">
+    <div class="container">
+      <h1 class="info-title">Advanced Health Features</h1>
+      <p class="info-subtitle">Deep clinical insights for every report. Discover how MediScan AI interprets your data for ultimate clarity.</p>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENT ===================== -->
+  <main class="info-content">
+    <div class="container">
+      <div class="info-section">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Smart AI Analysis
+        </h2>
+        <p>Our proprietary medical language model has been trained on millions of clinical reference datasets. It doesn't just read values; it understands the context of your specific labs (CBC, Metabolic, Lipid, etc.) and translates complex medical terminology into plain, actionable language.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Jargon Translation</h3>
+            <p>Converts terms like "Microcytic" or "Hypocalcemia" into understandable health concepts.</p>
+          </div>
+          <div class="info-card">
+            <h3>Contextual Review</h3>
+            <p>Analyzes markers in relation to one another to identify patterns, not just single points.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Risk & Anomaly Detection
+        </h2>
+        <p>MediScan AI automatically flags any value that falls outside the standard clinical reference range. We use clear color-coding (Green, Yellow, Red) to denote the urgency and severity of each finding, helping you prioritize what to discuss with your doctor.</p>
+        <ul class="pricing-features">
+          <li><strong>Color-Coded Triage:</strong> Instant visual cues for abnormal findings.</li>
+          <li><strong>History Comparison:</strong> Track how your specific markers move across different reports.</li>
+          <li><strong>Early Warning System:</strong> Identifies border-line trends before they become clinical issues.</li>
+        </ul>
+      </div>
+
+      <div class="info-section">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Privacy-First Architecture
+        </h2>
+        <p>Your health data is the most sensitive information you own. We built MediScan AI with a "Zero-Storage" philosophy for guest users and strict encryption for account holders.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>In-Memory Processing</h3>
+            <p>Reports are processed in temporary memory and wiped as soon as your analysis is complete.</p>
+          </div>
+          <div class="info-card">
+            <h3>256-bit Encryption</h3>
+            <p>All data in transit is protected by the highest standard of SSL encryption available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#2563EB"/><path d="M14 6v16M6 14h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#4ADE80" stroke-width="2"/></svg>
+          </span>
+          <span class="logo-text">MediScan <span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Making medical reports understandable for everyone, everywhere.</p>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="results-preview.html">Results Preview</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="hipaa.html">HIPAA Compliance</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2025 MediScan AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1.3"></script>
+</body>
+</html>
